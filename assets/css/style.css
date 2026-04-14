@@ -1,0 +1,964 @@
+/* Global Variables & Overrides */
+:root {
+    /* Brand Colors */
+    --primary-color: #6a1b9a;
+    --primary-light: #9c4dcc;
+    --primary-dark: #38006b;
+    --accent-color: #ffca28;
+
+    /* Neutral Colors (Light Mode) */
+    --bg-color: #f4f5f7;
+    --surface-color: #ffffff;
+    --text-primary: #172b4d;
+    --text-secondary: #5e6c84;
+    --border-color: #e0e0e0;
+    --sidebar-bg: #ffffff;
+    --header-bg: #ffffff;
+    --card-bg: #ffffff;
+    --input-bg: #f4f5f7;
+    --hover-bg: rgba(106, 27, 154, 0.05);
+}
+
+/* ── Dark Mode Variables ── */
+[data-bs-theme="dark"] {
+    --bg-color: #0f0f1a;
+    --surface-color: #1a1a2e;
+    --text-primary: #e8eaf6;
+    --text-secondary: #9fa8da;
+    --border-color: #2a2a4a;
+    --sidebar-bg: #12122a;
+    --header-bg: #1a1a2e;
+    --card-bg: #1e1e3a;
+    --input-bg: #12122a;
+    --hover-bg: rgba(156, 77, 204, 0.1);
+
+    /* Bootstrap overrides for dark mode */
+    --bs-body-bg: #0f0f1a;
+    --bs-body-color: #e8eaf6;
+    --bs-border-color: #2a2a4a;
+    --bs-secondary-color: #9fa8da;
+}
+
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Bootstrap Overrides */
+.text-primary {
+    color: var(--primary-color) !important;
+}
+
+.bg-primary {
+    background-color: var(--primary-color) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.nav-pills .nav-link.active,
+.nav-pills .show>.nav-link {
+    background-color: rgba(106, 27, 154, 0.1);
+    color: var(--primary-color);
+}
+
+.nav-pills .nav-link {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-pills .nav-link:hover {
+    color: var(--primary-color);
+    background-color: rgba(106, 27, 154, 0.05);
+}
+
+/* Utilities */
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.hover-lift {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.x-small {
+    font-size: 0.75rem;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c7d0;
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a5adba;
+}
+
+/* Login Page Animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.login-animation {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Member Card Add Button */
+.add-member-card {
+    background: transparent;
+    border: 2px dashed #dfe1e6;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.add-member-card:hover {
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+    background-color: rgba(106, 27, 154, 0.04);
+}
+
+.add-member-card .material-icons-round {
+    font-size: 48px;
+    margin-bottom: 8px;
+}
+
+/* ═══════════════════════════════════════════════
+   DARK MODE OVERRIDES
+   Bootstrap hardcodes many colors via utility classes
+   (bg-white, bg-light, border-bottom, etc.).
+   These rules override them when dark mode is active.
+   ═══════════════════════════════════════════════ */
+
+/* Smooth transition when switching themes */
+*,
+*::before,
+*::after {
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.15s ease;
+}
+
+/* Sidebar */
+[data-bs-theme="dark"] aside,
+[data-bs-theme="dark"] .sidebar-container {
+    background-color: var(--sidebar-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Top header bar */
+[data-bs-theme="dark"] header {
+    background-color: var(--header-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* Cards */
+[data-bs-theme="dark"] .card {
+    background-color: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+}
+
+/* White & light backgrounds */
+[data-bs-theme="dark"] .bg-white {
+    background-color: var(--surface-color) !important;
+}
+
+[data-bs-theme="dark"] .bg-light {
+    background-color: var(--input-bg) !important;
+}
+
+/* Text colors */
+[data-bs-theme="dark"] .text-dark,
+[data-bs-theme="dark"] .link-dark {
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .text-muted {
+    color: var(--text-secondary) !important;
+}
+
+/* Borders */
+[data-bs-theme="dark"] .border,
+[data-bs-theme="dark"] .border-bottom,
+[data-bs-theme="dark"] .border-top,
+[data-bs-theme="dark"] .border-end {
+    border-color: var(--border-color) !important;
+}
+
+/* Inputs & form controls */
+[data-bs-theme="dark"] .form-control,
+[data-bs-theme="dark"] .form-select,
+[data-bs-theme="dark"] .input-group-text {
+    background-color: var(--input-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .form-control::placeholder {
+    color: var(--text-secondary) !important;
+}
+
+/* Modals */
+[data-bs-theme="dark"] .modal-content {
+    background-color: var(--surface-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .modal-header,
+[data-bs-theme="dark"] .modal-footer {
+    border-color: var(--border-color) !important;
+}
+
+/* Dropdown menus */
+[data-bs-theme="dark"] .dropdown-menu {
+    background-color: var(--surface-color) !important;
+    border-color: var(--border-color) !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item {
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .dropdown-item:hover {
+    background-color: var(--hover-bg) !important;
+}
+
+/* List groups (used in searchable dropdowns) */
+[data-bs-theme="dark"] .list-group-item {
+    background-color: var(--surface-color) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .list-group-item:hover {
+    background-color: var(--hover-bg) !important;
+}
+
+/* Buttons */
+[data-bs-theme="dark"] .btn-light {
+    background-color: var(--input-bg) !important;
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-bs-theme="dark"] .btn-outline-secondary {
+    border-color: var(--border-color) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Nav pills (sidebar links) */
+[data-bs-theme="dark"] .nav-pills .nav-link {
+    color: var(--text-secondary) !important;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link.active {
+    background-color: rgba(156, 77, 204, 0.15) !important;
+    color: var(--primary-light) !important;
+}
+
+[data-bs-theme="dark"] .nav-pills .nav-link:hover {
+    color: var(--primary-light) !important;
+    background-color: var(--hover-bg) !important;
+}
+
+/* Scrollbar in dark mode */
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb {
+    background: #3a3a5c;
+}
+
+[data-bs-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+    background: #5a5a8c;
+}
+
+/* ── Dark Mode Toggle Button ── */
+#darkModeToggle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--text-secondary);
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#darkModeToggle:hover {
+    background-color: var(--hover-bg);
+    color: var(--primary-color);
+}
+
+/* ═══════════════════════════════════════════════
+   KANBAN BOARD
+   ═══════════════════════════════════════════════ */
+
+.kanban-wrapper {
+    background-color: var(--bg-color);
+    min-height: 0;
+    overflow: hidden;
+    /* prevent page scroll in the wrapper */
+}
+
+/* The 3-column flex row */
+.kanban-board {
+    min-width: 720px;
+    /* prevents columns from squishing too small */
+}
+
+/* Each column takes equal width and fills the height of the board */
+.kanban-column {
+    flex: 1 1 0;
+    min-width: 260px;
+    background: var(--bg-color);
+    border: 2px dashed #d0d7de;
+    border-radius: 12px;
+    padding: 16px;
+    /* Fill the row height so all columns are equal */
+    align-self: stretch;
+    transition: border-color 0.2s, background-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    /* cards scroll inside, not the page */
+}
+
+/* Scrollable cards area inside each column */
+.kanban-cards {
+    flex: 1 1 0;
+    /* grow to fill remaining column height */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* Subtle custom scrollbar */
+    scrollbar-width: thin;
+    scrollbar-color: #c4c4c4 transparent;
+}
+
+.kanban-cards::-webkit-scrollbar {
+    width: 5px;
+}
+
+.kanban-cards::-webkit-scrollbar-thumb {
+    background: #c4c4c4;
+    border-radius: 4px;
+}
+
+.kanban-cards::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* Infinite scroll sentinel — tiny loading dot */
+.kanban-sentinel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 0;
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+}
+
+/* ── Column Background Colors (User Custom Palette) ── */
+#col-todo,
+#col-progress,
+#col-done {
+    background-color: #E0D4FC;
+    /* Purple (Unified) */
+    border-color: #D0C4EC;
+}
+
+.kanban-column.drag-over {
+    border-color: var(--primary-color);
+    background-color: rgba(106, 27, 154, 0.1) !important;
+    box-shadow: inset 0 0 0 2px var(--primary-color);
+}
+
+/* Column header */
+.kanban-col-header {
+    flex-shrink: 0;
+}
+
+/* Count badge — different color per column */
+.kanban-count-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.badge-todo,
+.badge-progress,
+.badge-done {
+    background: #D4BDF5;
+    color: #5D4B85;
+}
+
+/* + add button */
+.kanban-add-btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    transition: color 0.15s;
+}
+
+.kanban-add-btn:hover {
+    color: var(--primary-color);
+}
+
+/* ── Task Card Animation ── */
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ── Alternative Animations (Switch 'cardEntrance' to one of these below) ── */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes flipIn {
+    from {
+        opacity: 0;
+        transform: rotateX(-90deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: rotateX(0);
+    }
+}
+
+/* ── Task Card ── */
+.kanban-card {
+    animation: slideInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+    background: var(--surface-color);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .07);
+    cursor: grab;
+    transition: box-shadow 0.2s, transform 0.15s;
+    position: relative;
+}
+
+.kanban-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .13);
+    transform: translateY(-2px);
+}
+
+.kanban-card:active {
+    cursor: grabbing;
+}
+
+.kanban-card.dragging {
+    opacity: 0.5;
+    transform: rotate(1.5deg);
+}
+
+/* Card action buttons — shown on hover */
+.kanban-card-actions {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    display: none;
+    gap: 2px;
+}
+
+.kanban-card:hover .kanban-card-actions {
+    display: flex;
+}
+
+.kanban-card-actions button {
+    background: transparent;
+    border: none;
+    padding: 2px 4px;
+    cursor: pointer;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    font-size: 0;
+    /* hide text, only icon */
+}
+
+.kanban-card-actions .edit-btn:hover {
+    color: var(--primary-color);
+    background: rgba(106, 27, 154, .08);
+}
+
+.kanban-card-actions .delete-btn:hover {
+    color: #d32f2f;
+    background: rgba(211, 47, 47, .08);
+}
+
+.kanban-card-actions button .material-icons-round {
+    font-size: 1rem;
+}
+
+/* Priority badge pill */
+.priority-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    margin-bottom: 8px;
+}
+
+.priority-low {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.priority-medium {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.priority-high {
+    background: #d32f2f;
+    color: #ffffff;
+}
+
+/* Card title */
+.kanban-card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 16px 0;
+    line-height: 1.4;
+    padding-right: 48px;
+    /* room for action buttons */
+}
+
+/* Card footer: avatar + date */
+.kanban-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Assignee avatar circle */
+.kanban-avatar {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+/* Date chip */
+.kanban-date {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.kanban-date .material-icons-round {
+    font-size: 0.85rem;
+}
+
+/* Empty column state */
+.kanban-empty-col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 0;
+    text-align: center;
+}
+
+/* ── Dark Mode Kanban ── */
+[data-bs-theme="dark"] .kanban-column {
+    border-color: transparent;
+    /* Cleaner look in dark mode */
+}
+
+/* Dark mode pastel equivalents (Deep/Saturated from User Palette) */
+[data-bs-theme="dark"] #col-todo,
+[data-bs-theme="dark"] #col-progress,
+[data-bs-theme="dark"] #col-done {
+    background-color: #5D4B85;
+    /* Dark Purple */
+    border: 1px solid #6A4C9C;
+    color: #E0D4FC;
+}
+
+[data-bs-theme="dark"] .kanban-column.drag-over {
+    border-color: var(--primary-light);
+    background-color: rgba(156, 77, 204, 0.15) !important;
+}
+
+[data-bs-theme="dark"] .kanban-card {
+    background-color: var(--card-bg) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+}
+
+[data-bs-theme="dark"] .badge-todo,
+[data-bs-theme="dark"] .badge-progress,
+[data-bs-theme="dark"] .badge-done {
+    background: #47366D;
+    color: #D4BDF5;
+}
+
+/* ── Sentinel spinner animation ── */
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ── Ensure the kanban-board row fills available height ── */
+.kanban-board.h-100 {
+    height: 100%;
+}
+
+/* ── Dashboard Widgets ── */
+.project-card-hover {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.project-card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1) !important;
+}
+
+.task-item-hover {
+    transition: transform 0.2s, box-shadow 0.2s;
+    cursor: pointer;
+}
+
+.task-item-hover:hover {
+    transform: scale(1.01);
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ── Progress Stacked rounded corners ── */
+.progress-stacked {
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ── Stats Card Icons ── */
+.bg-primary-subtle {
+    background-color: rgba(13, 110, 253, 0.1) !important;
+}
+
+.bg-success-subtle {
+    background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+.bg-warning-subtle {
+    background-color: rgba(255, 193, 7, 0.1) !important;
+}
+
+.bg-danger-subtle {
+    background-color: rgba(220, 53, 69, 0.1) !important;
+}
+
+.bg-info-subtle {
+    background-color: rgba(13, 202, 240, 0.1) !important;
+}
+
+/* ── Custom Kanban Background ── */
+.bg-kanban {
+    background-color: #f3f0ff;
+    /* Very light purple/indigo */
+}
+
+[data-bs-theme="dark"] .bg-kanban {
+    background-color: var(--bg-color) !important;
+}
+
+/* ═══════════════════════════════════════════════
+   CALENDAR REDESIGN (WEEK VIEW & MINI CALENDAR)
+   ═══════════════════════════════════════════════ */
+
+/* Week Grid Layout */
+.week-grid-container {
+    display: flex;
+    min-width: 800px;
+    position: relative;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Y-Axis: Hours */
+.time-axis {
+    width: 60px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--border-color);
+    background: var(--surface-color);
+    position: sticky;
+    left: 0;
+    z-index: 5;
+}
+
+.time-slot-label {
+    height: 60px;
+    /* Each hour = 60px */
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8px;
+    font-size: 0.7rem;
+    color: #a0aec0;
+    border-bottom: 1px solid var(--border-color);
+    box-sizing: border-box;
+}
+
+/* X-Axis: Days Columns */
+.day-columns-container {
+    display: flex;
+    flex-grow: 1;
+}
+
+.day-column {
+    flex: 1;
+    min-width: 100px;
+    border-right: 1px solid var(--border-color);
+    position: relative;
+    background: var(--surface-color);
+}
+
+.day-column:last-child {
+    border-right: none;
+}
+
+/* Day Header */
+.day-header {
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    background: var(--surface-color);
+    z-index: 4;
+    font-size: 0.85rem;
+    color: #4a5568;
+}
+
+.day-header .date-num {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.day-header.today {
+    color: var(--primary-color);
+}
+
+/* Hourly grid lines inside the day column */
+.hour-grid-line {
+    height: 60px;
+    border-bottom: 1px solid var(--border-color);
+    box-sizing: border-box;
+    pointer-events: none;
+}
+
+/* Task Block (Absolute Positioning inside day column) */
+.week-task-block {
+    position: absolute;
+    left: 4px;
+    right: 4px;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 0.75rem;
+    color: white;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transition: transform 0.15s, box-shadow 0.15s, left 0.2s ease, width 0.2s ease;
+    z-index: 2;
+}
+
+.week-task-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+    z-index: 3;
+}
+
+.week-task-title {
+    font-weight: 500;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.week-task-time {
+    font-size: 0.65rem;
+    opacity: 0.9;
+}
+
+/* Color Palette (Matching Image) */
+.task-color-purple {
+    background-color: #b77ff3;
+}
+
+.task-color-orange {
+    background-color: #ffaa42;
+}
+
+.task-color-blue {
+    background-color: #42a5f5;
+}
+
+.task-color-teal {
+    background-color: #38cfa8;
+}
+
+.task-color-dark-teal {
+    background-color: #26a69a;
+}
+
+.task-color-grey {
+    background-color: #718096;
+}
+
+
+/* Mini Calendar Styling */
+#miniCalendarGrid .mini-cell {
+    width: 14.28%;
+    /* 100/7 */
+    padding: 8px 0;
+    cursor: pointer;
+    border-radius: 50%;
+    aspect-ratio: 1/1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+#miniCalendarGrid .mini-cell:hover:not(.empty) {
+    background-color: var(--hover-bg);
+}
+
+#miniCalendarGrid .mini-cell.other-month {
+    color: #cbd5e0;
+}
+
+#miniCalendarGrid .mini-cell.selected {
+    background-color: #42a5f5;
+    color: white;
+    font-weight: bold;
+}
+
+/* Sidebar Events List */
+.sidebar-event {
+    cursor: pointer;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-event:last-child {
+    border-bottom: none;
+}
+
+.sidebar-event-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 2px;
+}
+
+.sidebar-event-time {
+    font-size: 0.7rem;
+    color: #a0aec0;
+}
